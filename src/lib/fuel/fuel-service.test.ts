@@ -72,8 +72,8 @@ class FakeClient implements FuelClient {
     public requests: { kind: 'prices' | 'detail'; at: number }[] = [];
     public pricesAnswer: () => Map<string, StationPrices> = () =>
         new Map([
-            [S1, { status: 'open', e10: 1.75 }],
-            [S2, { status: 'closed', e10: null }],
+            [S1, { status: 'open', e5: 1.75 }],
+            [S2, { status: 'closed', e5: null }],
         ]);
     public pricesError: Error | undefined;
     public aborted = false;
@@ -157,7 +157,7 @@ describe('fuel/fuel-service', () => {
             'fuel',
             'fuel.ranking',
             'fuel.station1',
-            'fuel.station2.e10',
+            'fuel.station2.e5',
         ]);
         expect(t.removed).to.deep.equal([[1, 2]]);
         expect(t.states.get('fuel.station1.name')).to.equal('Nord');
@@ -170,10 +170,10 @@ describe('fuel/fuel-service', () => {
         await t.service.start();
         await t.clock.next();
         expect(t.client.requests.map(r => r.kind)).to.deep.equal(['prices']);
-        expect(t.states.get('fuel.station1.e10')).to.equal(1.75);
+        expect(t.states.get('fuel.station1.e5')).to.equal(1.75);
         expect(t.states.get('fuel.station1.open')).to.equal(true);
         expect(t.states.get('fuel.station2.open')).to.equal(false);
-        expect(t.states.get('fuel.station2.e10')).to.equal(null);
+        expect(t.states.get('fuel.station2.e5')).to.equal(null);
         expect(t.states.get('fuel.station1.rating')).to.equal('unknown'); // < 24 h recorded
         expect(t.states.get('fuel.cheapestStation')).to.equal('Nord');
         expect(t.states.get('fuel.cheapestPrice')).to.equal(1.75);
@@ -182,8 +182,8 @@ describe('fuel/fuel-service', () => {
         ]);
         expect(t.connection).to.deep.equal([true]);
         const memory = PriceHistory.parse(t.saved()).history;
-        expect(memory.points(PriceHistory.key(S1, 'e10'))).to.have.length(1);
-        expect(memory.points(PriceHistory.key(S2, 'e10'))).to.deep.equal([[t.clock.time, null]]);
+        expect(memory.points(PriceHistory.key(S1, 'e5'))).to.have.length(1);
+        expect(memory.points(PriceHistory.key(S2, 'e5'))).to.deep.equal([[t.clock.time, null]]);
     });
 
     it('keeps at least 61 s between all requests (prices + details)', async () => {
@@ -264,7 +264,7 @@ describe('fuel/fuel-service', () => {
 
     it('warns once about a station the API does not know', async () => {
         const t = setup();
-        t.client.pricesAnswer = () => new Map([[S1, { status: 'open', e10: 1.75 }]]);
+        t.client.pricesAnswer = () => new Map([[S1, { status: 'open', e5: 1.75 }]]);
         await t.service.start();
         await t.clock.next();
         while (t.client.requests.filter(r => r.kind === 'prices').length < 2) {

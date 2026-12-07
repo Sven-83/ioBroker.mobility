@@ -7,9 +7,9 @@
  * ├─ ranking                   json     stations sorted by price, for the widget
  * └─ station<N>                channel  one per configured station (N = row in the admin table)
  *    ├─ name, brand, address, status, open, lastUpdate
- *    ├─ e10                    value    current Super E10 price (EUR/l), null = no price
+ *    ├─ e5                     value    current Super E5 price (EUR/l), null = no price
  *    └─ rating, rank, min7d, max7d, avg7d, coverage, bestHour, bestHourPrice,
- *       bestWeekday, bestWeekdayPrice    (all for E10, the only fuel we track)
+ *       bestWeekday, bestWeekdayPrice    (all for E5, the only fuel we track)
  *
  * Station IDs (UUIDs) are not part of the object IDs; the row number is enough and keeps the
  * tree readable. All states are read-only (ack=true).
@@ -89,7 +89,7 @@ export function rootObjects(): ObjectDefinition[] {
  */
 export function stationObjects(index: number, name: string): ObjectDefinition[] {
     const ch = stationChannel(index);
-    const label = 'E10';
+    const label = 'E5';
     return [
         { id: ch, obj: { type: 'channel', common: { name }, native: {} } },
         state(`${ch}.name`, n('Name', 'Name'), { type: 'string', role: 'text' }),
@@ -104,7 +104,7 @@ export function stationObjects(index: number, name: string): ObjectDefinition[] 
             type: 'number',
             role: 'value.time',
         }),
-        state(`${ch}.e10`, n('Price Super E10', 'Preis Super E10'), { type: 'number', role: 'value', unit: '€' }),
+        state(`${ch}.e5`, n('Price Super E5', 'Preis Super E5'), { type: 'number', role: 'value', unit: '€' }),
         state(`${ch}.rating`, n(`${label} rating (7 days)`, `${label} Bewertung (7 Tage)`), {
             type: 'string',
             role: 'text',

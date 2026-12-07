@@ -85,7 +85,7 @@ interface PluggedCar {
 interface RankEntry {
     /** Station name */
     name?: unknown;
-    /** Super E10 price */
+    /** Super E5 price */
     price?: unknown;
     /** cheap / normal / expensive */
     rating?: unknown;
@@ -357,8 +357,8 @@ export class Notifier {
             const price = fmt(num(best.price) as number, 3, g);
             this.once(key, true, () =>
                 g
-                    ? `⛽ ${name}: Tank ${fmt(level, 0, g)} % · ${station} ist gerade günstig: ${price} € (Super E10)`
-                    : `⛽ ${name}: tank ${fmt(level, 0, g)} % · ${station} is cheap right now: ${price} € (Super E10)`,
+                    ? `⛽ ${name}: Tank ${fmt(level, 0, g)} % · ${station} ist gerade günstig: ${price} € (Super E5)`
+                    : `⛽ ${name}: tank ${fmt(level, 0, g)} % · ${station} is cheap right now: ${price} € (Super E5)`,
             );
         }
     }

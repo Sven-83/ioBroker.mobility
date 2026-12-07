@@ -20,7 +20,7 @@ Ford vehicles (FordConnect Query), Easee chargers and fuel prices (Tankerkönig)
 
 ### Fuel prices (Tankerkönig)
 
-- Current Super E10 price of two stations you choose (two fixed slots in the settings).
+- Current Super E5 price of two stations you choose (two fixed slots in the settings).
 - Own price memory of the last 7 days (instance file `fuel-history.json`, no history adapter needed):
   rating of the current price (`cheap` / `normal` / `expensive`), minimum, maximum and average,
   the usually cheapest hour and, after 6 days, the usually cheapest weekday.
@@ -224,7 +224,8 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 
 ### **WORK IN PROGRESS**
 
-- (Sven-83) Super E10 prices of two stations from Tankerkönig with own 7-day price memory, rating and cheapest time
+- (Sven-83) Super E5 prices of two stations from Tankerkönig with own 7-day price memory, rating and cheapest time
+- (Sven-83) Fuel: Super E5 instead of E10 (state `fuel.stationN.e5`, old `e10` state and E10 price memory are removed; ratings rebuild over 1–7 days)
 - (Sven-83) Easee chargers via the observations API: status, power, energy, costs, start/stop
 - (Sven-83) Easee real-time values via the SignalR stream, polling as fallback
 - (Sven-83) Ford vehicles via FordConnect Query: browser login per vehicle, telemetry

@@ -85,7 +85,7 @@ class TankerkoenigClient {
       const raw = entry;
       result.set(id.toLowerCase(), {
         status: typeof raw.status === "string" ? raw.status.slice(0, 40) : "unknown",
-        e10: parsePrice(raw.e10)
+        e5: parsePrice(raw.e5)
       });
     }
     return result;

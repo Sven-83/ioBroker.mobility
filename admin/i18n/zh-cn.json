@@ -2,7 +2,7 @@
     "mobility adapter settings": "Adapter settings for mobility",
     "Fuel prices": "Fuel prices",
     "Fuel prices (Tankerkoenig)": "Fuel prices (Tankerkoenig)",
-    "fuel_info_text": "Current Super E10 price of two stations, rated against the own price history of the last 7 days (cheap / normal / expensive), plus the usually cheapest time. Prices are fetched at most every 5 minutes with a random offset, as the Tankerkoenig terms require.",
+    "fuel_info_text": "Current Super E5 price of two stations, rated against the own price history of the last 7 days (cheap / normal / expensive), plus the usually cheapest time. Prices are fetched at most every 5 minutes with a random offset, as the Tankerkoenig terms require.",
     "Request a free API key": "Request a free API key",
     "Find station IDs": "Find station IDs",
     "Fetch fuel prices": "Fetch fuel prices",

@@ -31,7 +31,7 @@ var import_objects = require("./objects");
 var import_price_history = require("./price-history");
 var import_rating = require("./rating");
 var import_failure_log = require("../util/failure-log");
-const FUEL = "e10";
+const FUEL = "e5";
 const REQUEST_GAP_MS = 61e3;
 const MAX_BACKOFF_MS = 60 * 6e4;
 const REFUSED_PAUSE_MS = 60 * 6e4;
@@ -72,7 +72,7 @@ class FuelService {
     }
     const firstDelay = 5e3 + Math.floor(this.deps.random() * 6e4);
     log.info(
-      `Fuel prices: ${this.config.stations.length} station(s), every ${this.config.intervalMin} min, Super E10; first request in ${Math.round(firstDelay / 1e3)} s`
+      `Fuel prices: ${this.config.stations.length} station(s), every ${this.config.intervalMin} min, Super E5; first request in ${Math.round(firstDelay / 1e3)} s`
     );
     this.schedule(() => void this.pollPrices(), firstDelay);
   }
@@ -156,8 +156,8 @@ class FuelService {
       await this.deps.setState(`${ch}.status`, entry.status);
       await this.deps.setState(`${ch}.open`, open);
       await this.deps.setState(`${ch}.lastUpdate`, now);
-      const current = open ? entry.e10 : null;
-      await this.deps.setState(`${ch}.e10`, current);
+      const current = open ? entry.e5 : null;
+      await this.deps.setState(`${ch}.e5`, current);
       const key = import_price_history.PriceHistory.key(station.id, FUEL);
       this.history.add(key, now, current);
       const result = (0, import_rating.evaluate)(this.history.points(key), current, now);

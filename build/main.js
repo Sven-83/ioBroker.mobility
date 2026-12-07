@@ -245,6 +245,12 @@ class Mobility extends utils.Adapter {
       saveHistory: (text) => this.writeFileAsync(this.namespace, FUEL_HISTORY_FILE, text),
       onConnection: (connected) => this.setConnection("fuel", connected)
     });
+    for (const station of config.stations) {
+      const id = `${import_objects3.FUEL_ROOT}.station${station.slot}.e10`;
+      if (await this.getObjectAsync(id)) {
+        await this.delObjectAsync(id);
+      }
+    }
     await this.fuel.start();
   }
   /** Meta object for the instance file storage (price memory, receipts) */

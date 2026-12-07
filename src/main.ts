@@ -242,6 +242,13 @@ class Mobility extends utils.Adapter {
             saveHistory: text => this.writeFileAsync(this.namespace, FUEL_HISTORY_FILE, text),
             onConnection: connected => this.setConnection('fuel', connected),
         });
+        // until 2026-12-07 Super E10 was tracked: its price state is replaced by stationN.e5
+        for (const station of config.stations) {
+            const id = `${FUEL_ROOT}.station${station.slot}.e10`;
+            if (await this.getObjectAsync(id)) {
+                await this.delObjectAsync(id);
+            }
+        }
         await this.fuel.start();
     }
 

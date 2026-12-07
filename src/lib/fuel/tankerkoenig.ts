@@ -43,8 +43,8 @@ export const API_KEY_PATTERN = STATION_ID_PATTERN;
 export interface StationPrices {
     /** "open", "closed", "no prices", "not found" or what the API sends */
     status: string;
-    /** Super E10 in EUR per litre, null if the station has no E10 price (the only fuel we need) */
-    e10: number | null;
+    /** Super E5 in EUR per litre, null if the station has no E5 price (the only fuel we need) */
+    e5: number | null;
 }
 
 /** Master data of one station from detail.php (only what we show) */
@@ -137,7 +137,7 @@ export class TankerkoenigClient {
             const raw = entry as Record<string, unknown>;
             result.set(id.toLowerCase(), {
                 status: typeof raw.status === 'string' ? raw.status.slice(0, 40) : 'unknown',
-                e10: parsePrice(raw.e10),
+                e5: parsePrice(raw.e5),
             });
         }
         return result;

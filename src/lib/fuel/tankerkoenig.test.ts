@@ -61,7 +61,7 @@ describe('fuel/tankerkoenig', () => {
                         data: 'MTS-K',
                         prices: {
                             [S1]: { status: 'open', e5: 1.789, e10: 1.729, diesel: 1.659 },
-                            [S2]: { status: 'open', e5: 1.799, e10: false, diesel: 1.669 },
+                            [S2]: { status: 'open', e5: false, e10: 1.749, diesel: 1.669 },
                             [S3]: { status: 'closed' },
                         },
                     },
@@ -69,9 +69,9 @@ describe('fuel/tankerkoenig', () => {
                 ),
             });
             const prices = await client.getPrices([S1, S2.toUpperCase(), S3]);
-            expect(prices.get(S1)).to.deep.equal({ status: 'open', e10: 1.729 });
-            expect(prices.get(S2)?.e10).to.equal(null);
-            expect(prices.get(S3)).to.deep.equal({ status: 'closed', e10: null });
+            expect(prices.get(S1)).to.deep.equal({ status: 'open', e5: 1.789 });
+            expect(prices.get(S2)?.e5).to.equal(null);
+            expect(prices.get(S3)).to.deep.equal({ status: 'closed', e5: null });
 
             const url = new URL(calls[0]);
             expect(url.pathname).to.equal('/json/prices.php');

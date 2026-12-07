@@ -3,8 +3,8 @@ import { MAX_POINTS_PER_SERIES, PriceHistory, WINDOW_MS } from './price-history'
 
 const S1 = '00000000-0000-0000-0000-000000000001';
 const S2 = '00000000-0000-0000-0000-000000000002';
-const KEY1 = PriceHistory.key(S1, 'e10');
-const KEY2 = PriceHistory.key(S2, 'e10');
+const KEY1 = PriceHistory.key(S1, 'e5');
+const KEY2 = PriceHistory.key(S2, 'e5');
 const H = 3_600_000;
 
 describe('fuel/price-history', () => {

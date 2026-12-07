@@ -2,7 +2,7 @@
     "mobility adapter settings": "Adaptereinstellungen für mobility",
     "Fuel prices": "Spritpreise",
     "Fuel prices (Tankerkoenig)": "Spritpreise (Tankerkönig)",
-    "fuel_info_text": "Aktueller Super-E10-Preis von zwei Tankstellen, bewertet gegen die eigene Preishistorie der letzten 7 Tage (günstig / normal / teuer), dazu die meist günstigste Zeit. Abgefragt wird höchstens alle 5 Minuten mit zufälligem Versatz, wie es die Tankerkönig-Bedingungen verlangen.",
+    "fuel_info_text": "Aktueller Super-E5-Preis von zwei Tankstellen, bewertet gegen die eigene Preishistorie der letzten 7 Tage (günstig / normal / teuer), dazu die meist günstigste Zeit. Abgefragt wird höchstens alle 5 Minuten mit zufälligem Versatz, wie es die Tankerkönig-Bedingungen verlangen.",
     "Request a free API key": "Kostenlosen API-Key beantragen",
     "Find station IDs": "Tankstellen-IDs suchen",
     "Fetch fuel prices": "Spritpreise abrufen",

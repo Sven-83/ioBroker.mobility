@@ -2,7 +2,7 @@
  * Validation of the fuel part of the instance config. Everything that reaches a URL or an
  * object ID is checked here; invalid entries are skipped with a reason instead of crashing.
  *
- * Exactly two fixed station slots (decision 2026-11-05: only E10, only two stations near home).
+ * Exactly two fixed station slots (decision 2026-11-05: one fuel, only two stations near home; fuel changed from E10 to E5 on 2026-12-07).
  */
 
 import { API_KEY_PATTERN, STATION_ID_PATTERN, normalizeApiKey } from './tankerkoenig';

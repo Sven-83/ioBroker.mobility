@@ -23,8 +23,8 @@ import { evaluate, chartPoints } from './rating';
 import type { StationDetail, StationPrices } from './tankerkoenig';
 import { FailureLog, formatDuration } from '../util/failure-log';
 
-/** Only Super E10 is tracked (decision 2026-11-05); also the key suffix in the price memory */
-export const FUEL = 'e10';
+/** Only Super E5 is tracked (was E10 until 2026-12-07); also the key suffix in the price memory, so old E10 prices are dropped on the first save */
+export const FUEL = 'e5';
 
 /** Minimum gap between two requests (API: at most one per minute) */
 export const REQUEST_GAP_MS = 61_000;
@@ -132,7 +132,7 @@ export class FuelService {
         const firstDelay = 5_000 + Math.floor(this.deps.random() * 60_000);
         log.info(
             `Fuel prices: ${this.config.stations.length} station(s), every ${this.config.intervalMin} min, ` +
-                `Super E10; first request in ${Math.round(firstDelay / 1000)} s`,
+                `Super E5; first request in ${Math.round(firstDelay / 1000)} s`,
         );
         this.schedule(() => void this.pollPrices(), firstDelay);
     }
@@ -220,8 +220,8 @@ export class FuelService {
             await this.deps.setState(`${ch}.open`, open);
             await this.deps.setState(`${ch}.lastUpdate`, now);
 
-            const current = open ? entry.e10 : null;
-            await this.deps.setState(`${ch}.e10`, current);
+            const current = open ? entry.e5 : null;
+            await this.deps.setState(`${ch}.e5`, current);
             const key = PriceHistory.key(station.id, FUEL);
             this.history.add(key, now, current);
             const result = evaluate(this.history.points(key), current, now);

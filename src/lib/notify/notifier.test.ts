@@ -62,7 +62,7 @@ describe('notify/notifier', () => {
         t.notifier.observe('fuel.ranking', ranking('cheap', 1.799));
         await t.notifier.flush();
         expect(t.sent).to.deep.equal([
-            '⛽ Benziner: Tank 22 % · Tankstelle Eins ist gerade günstig: 1,809 € (Super E10)',
+            '⛽ Benziner: Tank 22 % · Tankstelle Eins ist gerade günstig: 1,809 € (Super E5)',
         ]);
         t.notifier.observe('ford.vehicle1.fuelLevel', 95); // refuelled
         t.notifier.observe('ford.vehicle1.fuelLevel', 20);

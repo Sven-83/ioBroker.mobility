@@ -249,7 +249,7 @@ class Notifier {
       this.once(
         key,
         true,
-        () => g ? `\u26FD ${name}: Tank ${fmt(level, 0, g)} % \xB7 ${station} ist gerade g\xFCnstig: ${price} \u20AC (Super E10)` : `\u26FD ${name}: tank ${fmt(level, 0, g)} % \xB7 ${station} is cheap right now: ${price} \u20AC (Super E10)`
+        () => g ? `\u26FD ${name}: Tank ${fmt(level, 0, g)} % \xB7 ${station} ist gerade g\xFCnstig: ${price} \u20AC (Super E5)` : `\u26FD ${name}: tank ${fmt(level, 0, g)} % \xB7 ${station} is cheap right now: ${price} \u20AC (Super E5)`
       );
     }
   }

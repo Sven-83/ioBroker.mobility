@@ -60,7 +60,7 @@ function rootObjects() {
 }
 function stationObjects(index, name) {
   const ch = stationChannel(index);
-  const label = "E10";
+  const label = "E5";
   return [
     { id: ch, obj: { type: "channel", common: { name }, native: {} } },
     state(`${ch}.name`, n("Name", "Name"), { type: "string", role: "text" }),
@@ -75,7 +75,7 @@ function stationObjects(index, name) {
       type: "number",
       role: "value.time"
     }),
-    state(`${ch}.e10`, n("Price Super E10", "Preis Super E10"), { type: "number", role: "value", unit: "\u20AC" }),
+    state(`${ch}.e5`, n("Price Super E5", "Preis Super E5"), { type: "number", role: "value", unit: "\u20AC" }),
     state(`${ch}.rating`, n(`${label} rating (7 days)`, `${label} Bewertung (7 Tage)`), {
       type: "string",
       role: "text",
